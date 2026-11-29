@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Folio — A little perspective on your investments",
-  description: "Your personal market workspace. Research ten stocks and funds, explore historical ranges, and keep your next move in perspective.",
+  description: "Your personal market workspace. Research twenty stocks and funds, explore historical ranges, and keep your next move in perspective.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Folio" },
   icons: {

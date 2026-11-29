@@ -2,7 +2,7 @@
 
 A personal investing workspace for understanding prices, organizing research, and giving your money a plan.
 
-Folio brings a market dashboard, investment notebook, price alerts, and an allocation planner into one place. It follows ten stocks and funds and turns a budget, risk preference, and investment timeline into an explainable mix of global stocks, short-term bonds, and savings.
+Folio brings a market dashboard, investment notebook, price alerts, and an allocation planner into one place. It follows twenty stocks and funds and turns a budget, risk preference, and investment timeline into an explainable mix of global stocks, short-term bonds, and savings.
 
 The current version runs locally as a single-user application.
 
@@ -16,7 +16,7 @@ The goal is to make investment research easier to follow and decisions easier to
 
 ## What it does
 
-- **Market overview:** Follow ten stocks and funds with colour-coded historical ranges, daily price changes, and one-, three-, and five-year views.
+- **Market overview:** Follow twenty stocks and funds with colour-coded historical ranges, daily price changes, and one-, three-, and five-year views.
 - **Comparisons:** Compare up to four assets from a shared starting date.
 - **Research notebook:** Save investment notes, keep unsaved drafts on your device, and export your workspace.
 - **Price alerts:** Set, pause, and delete targets that are checked when market data loads or refreshes.
@@ -24,7 +24,16 @@ The goal is to make investment research easier to follow and decisions easier to
 - **Saved plans:** Name and revisit up to twenty plans, including their inputs, calculated results, and model version.
 - **Mobile and offline support:** Use a responsive interface with light and dark themes. Production builds include an installable app shell; calculations and previously cached market views remain available offline.
 
-The starting watchlist includes Aritzia, Tesla, Apple, Microsoft, NVIDIA, GLD, VFV, VEQT, QQQ, and VCN. This is a research collection, not a recommended portfolio.
+The starting collection contains twenty assets:
+
+| Category | Assets |
+| --- | --- |
+| US-listed companies | Tesla (TSLA), Apple (AAPL), Microsoft (MSFT), NVIDIA (NVDA), Amazon (AMZN), Alphabet Class A (GOOGL), Meta Platforms (META), Costco (COST), Berkshire Hathaway Class B (BRK-B), Visa (V) |
+| Canadian-listed companies | Aritzia (ATZ.TO), Shopify (SHOP.TO), Royal Bank of Canada (RY.TO) |
+| Stock funds | Vanguard S&P 500 (VFV.TO), Vanguard All-Equity (VEQT.TO), Invesco Nasdaq-100 (QQQ), Vanguard Canada All Cap (VCN.TO), Vanguard US Total Market (VTI) |
+| Bonds and gold | Vanguard Canadian Short-Term Bonds (VSB.TO), SPDR Gold Shares (GLD) |
+
+This is a research collection, not a recommended portfolio. Funds can overlap with one another and with the individual stocks. Bond funds can lose value, and GLD is a gold fund share rather than an ounce of gold.
 
 ## System design
 
@@ -135,6 +144,8 @@ If the provider fails, available saved history is returned with a stale label. M
 ### Persistence has explicit boundaries
 
 Workspace revisions protect against conflicting edits. Plans use separate records so adding or deleting a plan does not replace the workspace document. The twenty-plan limit is enforced in the same SQL statement as insertion.
+
+A versioned catalog update adds the ten new assets to existing workspaces once. It preserves notes, alerts, ordering, and previously hidden original assets. Assets removed after the update stay removed on later visits.
 
 Saved plans retain their result and model version. Reopening a plan recalculates its inputs using the current model and tells the user if the version has changed.
 
